@@ -8,8 +8,11 @@ dependencies = []
 [project.scripts]
 membench = "membench.cli:main"
 
+[tool.uv]
+default-groups = ["quality"]
+
 [dependency-groups]
-dev = ["pytest>=8.0", "pytest-cov>=5.0", "syntopica-codeality-py>=0.2.2", "deptry>=0.20,<1", "mypy>=1.11,<2", "pip-audit>=2.7,<3", "ruff>=0.15,<1"]
+quality = ["pytest>=8.0", "pytest-cov>=5.0", "syntopica-codeality-py>=0.2.2", "deptry>=0.20,<1", "mypy>=1.11,<2", "pip-audit>=2.7,<3", "ruff>=0.15,<1"]
 
 [tool.ruff]
 line-length = 100
