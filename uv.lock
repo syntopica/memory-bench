@@ -351,12 +351,21 @@ wheels = [
 ]
 
 [[package]]
-name = "filelock"
-version = "4.2.9"
+name = "execnet"
+version = "2.1.2"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/a3/1d/d730c664fcb4f1d264a722722a3134cf0881854f73c1fd58abf87572f232/filelock-4.2.9.tar.gz", hash = "sha256:96530b7c538d4ea08493ab067247aab7948c54d8cd622cce711c97cccc5d9896", size = 663116, upload-time = "2026-11-04T18:37:10.014Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bf/89/780e11f9588d9e7128a3f87788354c7946a9cbb1401ad38a48c4db9a4f07/execnet-2.1.2.tar.gz", hash = "sha256:63d83bfdd9a23e35b9c6a3261412324f964c2ec8dcd8d3c6916ee9373e0befcd", size = 166622, upload-time = "2025-11-12T09:56:37.75Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/00/05/76184fe08339723d643ab47887a8e4de8f2921ca4e008617ab7490af7857/filelock-4.2.9-py3-none-any.whl", hash = "sha256:a379c50a729e5b68c8519a4d26489f755d9769960a236ecd838190e2a78db2e9", size = 164734, upload-time = "2026-11-04T18:37:08.273Z" },
+    { url = "https://files.pythonhosted.org/packages/ab/84/02fc1827e8cdded4aa65baef11296a9bbe595c474f0d6d758af082d849fd/execnet-2.1.2-py3-none-any.whl", hash = "sha256:67fba928dd5a544b783f6056f449e5e3931a5c378b128bc18501f7ea79e296ec", size = 40708, upload-time = "2025-11-12T09:56:36.333Z" },
+]
+
+[[package]]
+name = "filelock"
+version = "4.6.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/33/44/5d37914469482422d81588e1fa7b887f4ce7766bff6cae20fa3c954f306e/filelock-4.6.1.tar.gz", hash = "sha256:b72b07931ad7e6033dd8c056d539727a97ada691de0b78cdc4c6cdc917fcc5c0", size = 771746, upload-time = "2026-12-15T00:35:53.187Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl", hash = "sha256:0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091", size = 250431, upload-time = "2026-12-15T00:35:51.727Z" },
 ]
 
 [[package]]
@@ -526,6 +535,16 @@ dev = [
     { name = "ruff" },
     { name = "syntopica-codeality-py" },
 ]
+quality = [
+    { name = "deptry" },
+    { name = "mypy" },
+    { name = "pip-audit" },
+    { name = "pytest" },
+    { name = "pytest-cov" },
+    { name = "pytest-xdist" },
+    { name = "ruff" },
+    { name = "syntopica-codeality-py" },
+]
 
 [package.metadata]
 
@@ -538,6 +557,16 @@ dev = [
     { name = "pytest-cov", specifier = ">=5.0" },
     { name = "ruff", specifier = ">=0.15,<1" },
     { name = "syntopica-codeality-py", specifier = ">=0.2.2" },
+]
+quality = [
+    { name = "deptry", specifier = ">=0.20,<1" },
+    { name = "mypy", specifier = ">=1.11,<3" },
+    { name = "pip-audit", specifier = ">=2.7,<3" },
+    { name = "pytest", specifier = ">=8,<10" },
+    { name = "pytest-cov", specifier = ">=5,<8" },
+    { name = "pytest-xdist", specifier = ">=3,<4" },
+    { name = "ruff", specifier = ">=0.15,<1" },
+    { name = "syntopica-codeality-py", specifier = ">=0.1,<1" },
 ]
 
 [[package]]
@@ -830,6 +859,20 @@ wheels = [
 ]
 
 [[package]]
+name = "pytest-xdist"
+version = "3.9.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "execnet" },
+    { name = "pluggy" },
+    { name = "pytest" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/c4/b3/4ffa3bf16345aa32a161d0cc68de837fb9a01824e37d855d6bedbe5ee57c/pytest_xdist-3.9.0.tar.gz", hash = "sha256:be6fc4abb8221993f209b7b10ff02a00c98c42b14cf891b917bd56910ac2d1c8", size = 95780, upload-time = "2026-12-11T10:54:03.92Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/65/9e/9993bf7c539a34201a31328348358bab41816f938a448eb59f25b31a2f73/pytest_xdist-3.9.0-py3-none-any.whl", hash = "sha256:e382b84c0dbd00d6183b03ca2e10a1f39778e0fadc9f36a50096417bbb577186", size = 48406, upload-time = "2026-12-11T10:54:02.553Z" },
+]
+
+[[package]]
 name = "requests"
 version = "2.34.2"
 source = { registry = "https://pypi.org/simple" }
@@ -905,15 +948,15 @@ wheels = [
 
 [[package]]
 name = "syntopica-codeality-py"
-version = "0.3.0"
+version = "0.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
     { name = "tomlkit" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3e/69/206d1463062d43ca5a199db437ef75af6ffd4a1aad8dc8e1771ee3febd0a/syntopica_codeality_py-0.3.0.tar.gz", hash = "sha256:f495f62086c464a80d2b89f0840b3197ecd61b5af68dc4b6e71a6b12378011fb", size = 164813, upload-time = "2026-11-29T01:09:51.542Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0c/50/07bde13b4af39ee262b5d3bb31311d6a3ec654573393a93102fcc7d0525e/syntopica_codeality_py-0.4.0.tar.gz", hash = "sha256:50be15d94bc97ed78832e05279cdda624e3df9edb8ca3eae74972ee95a5bf44d", size = 167840, upload-time = "2026-12-16T11:53:37.648Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3e/78/73081e7a17fbd8eaa64aee3a7322d8bc7ff896aed5873353a343caf9aac4/syntopica_codeality_py-0.3.0-py3-none-any.whl", hash = "sha256:9ae4a32eb4c6d7579eef10879e3da8396c3b3b85c4d3692fe9c3070919837b9f", size = 145668, upload-time = "2026-11-29T01:09:50.156Z" },
+    { url = "https://files.pythonhosted.org/packages/9c/5b/68c03487dcd8547c93d3ec2e18e037a19ed8964b95395047b425872ea3c5/syntopica_codeality_py-0.4.0-py3-none-any.whl", hash = "sha256:ac31188492443fb443c34e2a3f4cb764c3a3090b480aee520e31199c26c6618d", size = 149822, upload-time = "2026-12-16T11:53:36.367Z" },
 ]
 
 [[package]]
