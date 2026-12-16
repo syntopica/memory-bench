@@ -1,9 +1,19 @@
+import os
 import subprocess
 from pathlib import Path
+
+import pytest
 
 from membench.file_source import file_source
 
 FIXTURE_CORPUS = Path(__file__).resolve().parent.parent / "corpora" / "fixture" / "corpus.jsonl"
+
+
+@pytest.fixture(autouse=True)
+def _no_inherited_git_environment(monkeypatch: pytest.MonkeyPatch):
+    """A commit hook exports GIT_INDEX_FILE, which points every git at its repository."""
+    for name in [name for name in os.environ if name.startswith("GIT_")]:
+        monkeypatch.delenv(name)
 
 
 def _git(repository: Path, *arguments: str) -> str:
