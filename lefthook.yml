@@ -14,7 +14,7 @@ pre-commit:
     4-affected:
       glob: "*.{py,toml,lock,cfg,ini,json,yml,yaml}"
       exclude: "{docs/**,todo/**,TODO_HISTORY_INDEX.jsonl,corpora/**,results/**}"
-      run: uv run codeality-py affected
+      run: env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX uv run codeality-py affected
 
 pre-push:
   piped: true
@@ -22,4 +22,6 @@ pre-push:
     1-secrets:
       run: gitleaks detect --no-banner --redact
     2-gate:
-      run: uv run codeality-py gate
+      # A push from a linked worktree hands GIT_DIR to the hook, and tests that
+      # run git would then act on this repository.
+      run: env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX uv run codeality-py gate
