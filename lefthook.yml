@@ -13,7 +13,7 @@ pre-commit:
       run: uv run ruff check {staged_files}
     4-affected:
       glob: "*.{py,toml,lock,cfg,ini,json,yml,yaml}"
-      exclude: "{docs/**,todo/**,TODO_HISTORY_INDEX.jsonl,corpora/**,results/**}"
+      exclude: "{docs/**,.tadu/**,corpora/**,results/**}"
       run: env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX uv run codeality-py affected
 
 pre-push:
