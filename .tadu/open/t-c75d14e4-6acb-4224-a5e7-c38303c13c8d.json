@@ -7,6 +7,9 @@
   "type": "feature",
   "priority": "low",
   "kind": "decision",
+  "labels": [
+    "decision-record"
+  ],
   "notes": [
     "The harness",
     "",
@@ -17,6 +20,10 @@
     "field — determines what the manifest can record about an adapter's identity,",
     "and that is worth deciding with two real adapters in hand rather than one.",
     "The README says plainly that this is the state today.",
-    "2026-11-24 audit: still not done. ADAPTERS in membench/build_adapter.py:9 is still a one-entry hard-coded dict (baseline_fts5) and cli.py:67 validates against it; no entry-point or dotted-path option in pyproject.toml or cli.py; README L91-95 still documents it as deferred. Left: owner decision on mechanism once a second adapter exists, then implement. Next: add a second adapter, then pick mechanism."
+    "2026-11-24 audit: still not done. ADAPTERS in membench/build_adapter.py:9 is still a one-entry hard-coded dict (baseline_fts5) and cli.py:67 validates against it; no entry-point or dotted-path option in pyproject.toml or cli.py; README L91-95 still documents it as deferred. Left: owner decision on mechanism once a second adapter exists, then implement. Next: add a second adapter, then pick mechanism.",
+    "2026-12-26: Referenced in this checkout: `membench/build_adapter.py`, `membench/cli.py`, `pyproject.toml`."
+  ],
+  "done_when": [
+    "Record the chosen option, who approved it and which follow-up it enables."
   ]
 }

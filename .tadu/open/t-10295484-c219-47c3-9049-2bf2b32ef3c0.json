@@ -7,6 +7,9 @@
   "type": "test",
   "priority": "low",
   "kind": "later",
+  "labels": [
+    "deferred-review"
+  ],
   "notes": [
     "The",
     "",
@@ -19,6 +22,10 @@
     "the gateway and Track A work, which is the first thing that will pass a",
     "binding budget.",
     "2026-11-24 audit: still not done. Only tests/test_baseline_fts5.py:131 checks the FTS5 baseline own output against count_tokens; no runner/harness code checks any adapter result against the requested budget, and Track R passes token_budget=None (docs/spec/revision-1.md A6). No Track A runner exists yet. Left: add a check in the run path that sum(count_tokens(h.text)) <= token_budget when budget is set, flag violations; do it with the first Track A work. Evidence: grep token_budget in membench/ and tests/.",
-    "2026-12-16: membench/check_token_budget.py landed with tests (913e8e46). It is not called yet: Track R stays unbounded (A6). Call it where Track A or the gateway receives evidence. It catches an adapter over budget, not one that repacks its ranking; check the longest prefix separately against an unbounded ranking."
+    "2026-12-16: membench/check_token_budget.py landed with tests (913e8e46). It is not called yet: Track R stays unbounded (A6). Call it where Track A or the gateway receives evidence. It catches an adapter over budget, not one that repacks its ranking; check the longest prefix separately against an unbounded ranking.",
+    "2026-12-26: Referenced changes present in local history: `913e8e4`. Referenced in this checkout: `tests/test_baseline_fts5.py`, `docs/spec/revision-1.md`, `membench/check_token_budget.py`."
+  ],
+  "done_when": [
+    "Revisit only when the recorded trigger occurs. Document the outcome or the explicit decision to retire this request."
   ]
 }

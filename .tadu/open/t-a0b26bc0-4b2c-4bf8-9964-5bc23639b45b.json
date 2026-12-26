@@ -7,6 +7,9 @@
   "type": "docs",
   "priority": "low",
   "kind": "decision",
+  "labels": [
+    "decision-record"
+  ],
   "notes": [
     "be read.** The two-track argument, the saturation explanation, the untuned",
     "floor and the threshold-preregistration rule are all in",
@@ -18,6 +21,10 @@
     "management.",
     "",
     "Decided 2026-10-11 (owner): draft kept, not published.",
-    "2026-11-24 audit: owner decided 2026-10-11 the draft is kept, not published. docs/spec/revision-1.md (normative rules, D4 saturation, D5 untuned floor) and README cover part of the rationale, but no file states the benchmark origin as a comparison against the author own system (grep for author/atrium/own system finds nothing relevant); two-track argument still only in docs/superpowers/specs/. Left: owner decides whether to publish a maintainer-facing rationale that carries the origin disclosure; if yes, write it in docs/. No work now."
+    "2026-11-24 audit: owner decided 2026-10-11 the draft is kept, not published. docs/spec/revision-1.md (normative rules, D4 saturation, D5 untuned floor) and README cover part of the rationale, but no file states the benchmark origin as a comparison against the author own system (grep for author/atrium/own system finds nothing relevant); two-track argument still only in docs/superpowers/specs/. Left: owner decides whether to publish a maintainer-facing rationale that carries the origin disclosure; if yes, write it in docs/. No work now.",
+    "2026-12-26: Referenced in this checkout: `docs/spec/revision-1.md`."
+  ],
+  "done_when": [
+    "Record the chosen option, who approved it and which follow-up it enables."
   ]
 }

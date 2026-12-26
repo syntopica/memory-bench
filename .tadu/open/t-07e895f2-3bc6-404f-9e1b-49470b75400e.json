@@ -7,6 +7,9 @@
   "type": "feature",
   "priority": "low",
   "kind": "later",
+  "labels": [
+    "deferred-review"
+  ],
   "notes": [
     "The spec requires",
     "",
@@ -15,6 +18,10 @@
     "against a single adapter; the definition needs a vector store and a graph",
     "in hand.",
     "2026-11-24 audit: still not done and correctly deferred. membench/ingest_report.py has only persisted_bytes (docstring says it is not derived-index size, FTS5 keeps a verbatim copy); only adapter is membench/adapters/baseline_fts5_adapter.py; manifest ingest block (docs/spec/revision-1.md W3) carries persisted_bytes. Left: define equivalent derived vs total boundaries once a vector-store or graph adapter exists, then add the two fields. Smallest next step: none until a second adapter lands.",
-    "An unfinished change for this exists (15 files changed, 644 insertions(+), 32 deletions(-), 2026-11-13): branch bot/6c2c82da-ingestreport-reports-one-storage, commit 917706f312, kept in the owner's 2026-12-16 git archive as mini/memory-bench.bundle; still merges cleanly on 2026-12-17. Review verdict reject: TODO_LOG.md:71-77 marks the item verified complete despite its explicit requirement for a vector store and graph. membench/build_adapter.py still registers only FTS5; the cross-system acceptance condition is unmet. - docs/spec/revision-2.md:146-155 mixes physical SQLite pages with logical UTF-8 lengths, so storage boundaries are not equivalent. An in-memory Python reproduction demonstrated that compressed shared storage can yield a negative derived size under the prescribed fallback, which IngestReport rejects. - docs/spec/revision-2.md:150 assigns storage-engine overhead to derived storage, but baseline_fts5_adapter.py subtracts entire content-table pages, including their overhead. The implementation contradicts the published boundary. - docs/spec/revision-2.md:140 and :162 both define rule A6, making normative citations ambiguous. - Verification: ran the requested git diff and git log and read all 17 changed files. git diff --check and tadu doctor . passed; .venv/bin/python -B -m pytest -q -s -p no:cacheprovider tests/test_evidence.py passed 7 tests. The full gate and full pytest run were blocked by read-only filesystem restrictions, so the claimed 249-test gate was not independently confirmed."
+    "An unfinished change for this exists (15 files changed, 644 insertions(+), 32 deletions(-), 2026-11-13): branch bot/6c2c82da-ingestreport-reports-one-storage, commit 917706f312, kept in the owner's 2026-12-16 git archive as mini/memory-bench.bundle; still merges cleanly on 2026-12-17. Review verdict reject: TODO_LOG.md:71-77 marks the item verified complete despite its explicit requirement for a vector store and graph. membench/build_adapter.py still registers only FTS5; the cross-system acceptance condition is unmet. - docs/spec/revision-2.md:146-155 mixes physical SQLite pages with logical UTF-8 lengths, so storage boundaries are not equivalent. An in-memory Python reproduction demonstrated that compressed shared storage can yield a negative derived size under the prescribed fallback, which IngestReport rejects. - docs/spec/revision-2.md:150 assigns storage-engine overhead to derived storage, but baseline_fts5_adapter.py subtracts entire content-table pages, including their overhead. The implementation contradicts the published boundary. - docs/spec/revision-2.md:140 and :162 both define rule A6, making normative citations ambiguous. - Verification: ran the requested git diff and git log and read all 17 changed files. git diff --check and tadu doctor . passed; .venv/bin/python -B -m pytest -q -s -p no:cacheprovider tests/test_evidence.py passed 7 tests. The full gate and full pytest run were blocked by read-only filesystem restrictions, so the claimed 249-test gate was not independently confirmed.",
+    "2026-12-26: Referenced in this checkout: `membench/ingest_report.py`, `membench/adapters/baseline_fts5_adapter.py`, `docs/spec/revision-1.md`."
+  ],
+  "done_when": [
+    "Revisit only when the recorded trigger occurs. Document the outcome or the explicit decision to retire this request."
   ]
 }

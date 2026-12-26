@@ -7,6 +7,9 @@
   "type": "feature",
   "priority": "low",
   "kind": "later",
+  "labels": [
+    "deferred-review"
+  ],
   "notes": [
     "It is",
     "",
@@ -16,6 +19,10 @@
     "k\" in the schema and the field, which is honest for Track R; Track A will",
     "need the signal to name which cut fired, and that is a schema change to the",
     "row.",
-    "2026-11-24 audit: still true. membench/run_track_r.py:76 sets truncated=len(full_sources) > k; membench/question_result.py:33-39 documents the limit and says Track A needs a signal naming which cut fired. Track A (token budget) is not implemented yet (README line 14 describes it as future). Left: when Track A lands, add a row-schema change (e.g. cut_by: k|budget|none) and bump schema_version. Next step: none until Track A starts."
+    "2026-11-24 audit: still true. membench/run_track_r.py:76 sets truncated=len(full_sources) > k; membench/question_result.py:33-39 documents the limit and says Track A needs a signal naming which cut fired. Track A (token budget) is not implemented yet (README line 14 describes it as future). Left: when Track A lands, add a row-schema change (e.g. cut_by: k|budget|none) and bump schema_version. Next step: none until Track A starts.",
+    "2026-12-26: Referenced in this checkout: `membench/run_track_r.py`, `membench/question_result.py`."
+  ],
+  "done_when": [
+    "Revisit only when the recorded trigger occurs. Document the outcome or the explicit decision to retire this request."
   ]
 }

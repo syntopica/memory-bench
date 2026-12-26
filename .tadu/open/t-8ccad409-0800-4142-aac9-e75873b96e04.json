@@ -7,6 +7,9 @@
   "type": "test",
   "priority": "low",
   "kind": "task",
+  "labels": [
+    "implementation"
+  ],
   "notes": [
     "end to end.** `recall_all_*` and the abstention line are covered by unit",
     "tests and by a CLI test that writes its own question file, but",
@@ -16,6 +19,10 @@
     "its published headline, which is deliberately pinned, so the fix belongs",
     "with LongMemEval-S or Corpus A: the first corpus carrying both must assert",
     "its own counts rather than inherit this one's confidence.",
-    "2026-11-24 audit: still not done. corpora/ holds only fixture (6 single-label answerable questions in questions.jsonl); no LongMemEval-S or Corpus A corpus committed; git log -- corpora shows only fixture commits. recall_all_at_k.py and abstention_verdict.py exist, unit-tested only. Left: when the first real corpus lands, include multi-label and unanswerable questions and assert its counts in a CLI-level test. Do not alter the fixture (pinned headline)."
+    "2026-11-24 audit: still not done. corpora/ holds only fixture (6 single-label answerable questions in questions.jsonl); no LongMemEval-S or Corpus A corpus committed; git log -- corpora shows only fixture commits. recall_all_at_k.py and abstention_verdict.py exist, unit-tested only. Left: when the first real corpus lands, include multi-label and unanswerable questions and assert its counts in a CLI-level test. Do not alter the fixture (pinned headline).",
+    "2026-12-26: Referenced in this checkout: `membench/recall_all_at_k.py`, `membench/abstention_verdict.py`."
+  ],
+  "done_when": [
+    "Demonstrate the requested behavior on a representative case and check the existing flow without the new option."
   ]
 }

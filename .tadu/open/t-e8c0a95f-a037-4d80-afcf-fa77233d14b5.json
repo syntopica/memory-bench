@@ -7,6 +7,9 @@
   "type": "feature",
   "priority": "low",
   "kind": "later",
+  "labels": [
+    "deferred-review"
+  ],
   "notes": [
     "It records",
     "",
@@ -31,6 +34,10 @@
     "built. There is no image or container digest. And the prompts issued and the",
     "models requested and resolved are still absent, which arrive with the model",
     "gateway.",
-    "2026-11-24 audit: verified partial. membench/build_manifest.py records start time, harness commit, python/platform, dependency_lock, adapter_options, adapter name and contract version; manifest 1.1 source fields in membench/file_source.py. Still missing: adapter identity beyond name (only membench/adapters/baseline_fts5_adapter.py exists, so deferred by 2026-10-11 decision until a 2nd adapter), image/container digest, prompts and model ids (no gateway code in repo). Next: nothing until a 2nd adapter or model gateway lands; then add identity field (package version/commit + config digest)."
+    "2026-11-24 audit: verified partial. membench/build_manifest.py records start time, harness commit, python/platform, dependency_lock, adapter_options, adapter name and contract version; manifest 1.1 source fields in membench/file_source.py. Still missing: adapter identity beyond name (only membench/adapters/baseline_fts5_adapter.py exists, so deferred by 2026-10-11 decision until a 2nd adapter), image/container digest, prompts and model ids (no gateway code in repo). Next: nothing until a 2nd adapter or model gateway lands; then add identity field (package version/commit + config digest).",
+    "2026-12-26: Referenced in this checkout: `membench/file_source.py`, `tests/test_file_source.py`, `membench/build_manifest.py`."
+  ],
+  "done_when": [
+    "Revisit only when the recorded trigger occurs. Document the outcome or the explicit decision to retire this request."
   ]
 }
