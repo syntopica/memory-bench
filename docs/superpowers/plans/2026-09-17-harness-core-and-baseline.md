@@ -12,7 +12,7 @@
 > - It predates the depth-aware scoring, the `applicability` states and the
 >   schema versions that the final review required before release.
 >
-> `TODO.md` carries the open limitations. The design record is
+> See [Status and limits](../../../README.md#status-and-limits) for current limitations. The design record is
 > `docs/superpowers/specs/2026-09-17-memory-bench-design.md`.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
@@ -36,7 +36,7 @@
 - Coverage threshold `80`. This is a new repository with no ratchet debt; never lower it.
 - All code, comments, identifiers, docstrings and commit messages in English.
 - Track R is labelled "source discovery" in every user-facing string. It is never called memory quality, accuracy, or recall of facts.
-- Question JSONL keys are `question`, `answer_conversation_id` and `strata`, matching `~/p/atrium/benchmarks/acceptance/README.md`, so labelled sets are interchangeable between the two repositories.
+- The question keys `question`, `answer_conversation_id` and `strata` follow Atrium's acceptance format (`benchmarks/acceptance/README.md` in the Atrium repository).
 - No LLM call, no network access and no Docker in this plan. A test that needs any of them belongs to a later plan.
 - Never `git push`; this repository has no remote yet.
 
@@ -332,7 +332,7 @@ git commit -m "feat: core value types for the benchmark harness"
 - Consumes: `Evidence` from Task 1.
 - Produces: `normalize_source_id(raw: str) -> str`, `ranked_sources(evidence: Sequence[Evidence]) -> list[str]`.
 
-Why this exists: Atrium's synthesis records carry `conversation_id = f"synthesis/{...}"` (`~/p/atrium/atrium/ingest/to_synthesis_records.py:33`). Without normalisation, a synthesis hit and a raw hit on the same conversation look like two different answers, and the scored rank is wrong. Deduplication matters for the same reason: one system returning five passages of the same conversation must not consume five of the k slots that another system spends on five distinct conversations.
+Atrium's synthesis records carry `conversation_id = f"synthesis/{...}"` (`atrium/ingest/to_synthesis_records.py:33` in the Atrium repository). Without normalization, a synthesis hit and a raw hit on the same conversation look like two different answers and change the rank. Deduplication keeps five passages from the same conversation from taking five of the k slots.
 
 - [ ] **Step 1: Write the failing tests**
 
