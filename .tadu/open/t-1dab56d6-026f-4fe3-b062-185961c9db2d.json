@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-1dab56d6-026f-4fe3-b062-185961c9db2d",
+  "title": "Update obsolete names in the old plans",
+  "state": "pending",
+  "category": "general",
+  "type": "docs",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "Old plans cite names the code no longer has.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}

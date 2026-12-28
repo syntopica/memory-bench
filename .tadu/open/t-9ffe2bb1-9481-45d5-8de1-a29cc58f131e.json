@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-9ffe2bb1-9481-45d5-8de1-a29cc58f131e",
+  "title": "Refuse to overwrite a lone raw.jsonl without --force",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "`validate_run_paths.py` and `write_run.py` overwrite it.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}

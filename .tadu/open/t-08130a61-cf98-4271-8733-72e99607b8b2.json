@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-08130a61-cf98-4271-8733-72e99607b8b2",
+  "title": "Remove the old report when a forced rerun fails on malformed input",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "A forced rerun with malformed input leaves an old report beside a new index (`membench/cli.py`).",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}

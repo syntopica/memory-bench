@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-915bc7ee-a12b-41f0-9ca9-22d415933d9f",
+  "title": "Reject labels that name absent conversations",
+  "state": "pending",
+  "category": "general",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "They are accepted and score zero. See `load_questions.py` and `read_answer_labels.py`.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}
