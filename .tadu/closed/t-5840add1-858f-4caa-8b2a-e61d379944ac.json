@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-5840add1-858f-4caa-8b2a-e61d379944ac",
   "title": "Remove query strings from the recorded remote URL",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "security",
   "priority": "normal",
@@ -11,5 +11,10 @@
   "notes": [
     "`redact_remote_url.py` keeps the query string, which can carry a token.",
     "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ],
+  "closed": "2026-12-28",
+  "result": "Remove query strings from the recorded remote URL",
+  "evidence": [
+    "Fixed in 09a221a on origin/main; test_a_query_string_and_fragment_are_removed; pre-push gate passed"
   ]
 }

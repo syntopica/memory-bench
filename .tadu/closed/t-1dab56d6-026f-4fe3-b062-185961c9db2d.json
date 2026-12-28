@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-1dab56d6-026f-4fe3-b062-185961c9db2d",
   "title": "Update obsolete names in the old plans",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "docs",
   "priority": "low",
@@ -11,5 +11,10 @@
   "notes": [
     "Old plans cite names the code no longer has.",
     "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ],
+  "closed": "2026-12-28",
+  "result": "Update obsolete names in the old plans",
+  "evidence": [
+    "Fixed in 97843fc on origin/main; opening notes on the four plans map the renamed names to current ones; pre-push gate passed"
   ]
 }

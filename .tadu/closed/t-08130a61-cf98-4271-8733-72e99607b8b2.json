@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-08130a61-cf98-4271-8733-72e99607b8b2",
   "title": "Remove the old report when a forced rerun fails on malformed input",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "bug",
   "priority": "normal",
@@ -11,5 +11,10 @@
   "notes": [
     "A forced rerun with malformed input leaves an old report beside a new index (`membench/cli.py`).",
     "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ],
+  "closed": "2026-12-28",
+  "result": "Remove the old report when a forced rerun fails on malformed input",
+  "evidence": [
+    "Fixed in e2fde34 on origin/main; tests/test_cli_rerun.py: rejected inputs leave the previous run byte-identical and a crashing forced rerun leaves no old report; pre-push gate passed"
   ]
 }
