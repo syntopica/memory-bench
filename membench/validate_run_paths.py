@@ -18,9 +18,9 @@ def validate_run_paths(args: argparse.Namespace) -> str | None:
         return f"corpus not found: {args.corpus}"
     if not args.questions.exists():
         return f"questions not found: {args.questions}"
-    manifest_path = args.out / "manifest.json"
-    if manifest_path.exists() and not args.force:
-        return f"refusing to overwrite an existing run: {manifest_path} (use --force)"
+    for report in (args.out / "manifest.json", args.out / "raw.jsonl"):
+        if report.exists() and not args.force:
+            return f"refusing to overwrite an existing run: {report} (use --force)"
     # A run that failed after creating its workspace leaves the adapter's
     # state behind and no manifest, so the guard above does not see it. The
     # contract promises ingest into an empty system, and walking into a

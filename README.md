@@ -83,7 +83,7 @@ To check whether an answer is current, review the actual answer against the late
 
 Each line of `raw.jsonl` describes one question. For a scored, answerable question, reciprocal rank is 1 divided by the rank of the first correct source, or zero if none appears within the search depth `k`. Group runs by depth before averaging it. Keep the two kinds of recall separate and check the question count beside each mean.
 
-The [field guide](https://github.com/syntopica/memory-bench/blob/main/docs/track-r.md#the-result-schema) defines every field and explains when a score is `null`. The [specification](https://github.com/syntopica/memory-bench/blob/main/docs/spec/revision-1.md) sets the rules for the `spec_revision` in `manifest.json`.
+The [field guide](https://github.com/syntopica/memory-bench/blob/main/docs/track-r.md#the-result-schema) defines every field and explains when a score is `null`. The [specification](https://github.com/syntopica/memory-bench/blob/main/docs/spec/revision-2.md) sets the rules for the `spec_revision` in `manifest.json`.
 
 ## Privacy and safety
 
@@ -91,7 +91,7 @@ The baseline reads the files you select and checks local Git metadata and `uv.lo
 
 Keep the output directory private. `workspace/index.db` stores the conversation text. `raw.jsonl` includes the text of search results. `manifest.json` can reveal repository URLs and includes adapter options verbatim. Keep secrets out of those options.
 
-Use a fresh directory even after a failed run. `--force` deletes the adapter workspace before the program reads the contents of your conversation and question files.
+Use a fresh directory even after a failed run. `--force` deletes the adapter workspace and both reports of the previous run, after the program has read and accepted your conversation and question files.
 
 ## Where it fits in Syntopica
 
@@ -103,7 +103,7 @@ memory-bench runs on its own. It recognizes the `synthesis/` prefix used by [Atr
 | --- | --- |
 | [Running Track R](https://github.com/syntopica/memory-bench/blob/main/docs/track-r.md) | Input files, flags, workspace safety and how to read a run |
 | [Writing an adapter](https://github.com/syntopica/memory-bench/blob/main/docs/track-r.md#writing-an-adapter) | How to connect a system in a fork and how source IDs count |
-| [Revision 1](https://github.com/syntopica/memory-bench/blob/main/docs/spec/revision-1.md) | Scoring rules, disclosure requirements and the tests for each rule |
+| [Revision 2](https://github.com/syntopica/memory-bench/blob/main/docs/spec/revision-2.md) | Scoring rules, disclosure requirements and the tests for each rule |
 | [Design record](https://github.com/syntopica/memory-bench/blob/main/docs/superpowers/specs/2026-09-17-memory-bench-design.md) and [build plans](https://github.com/syntopica/memory-bench/tree/main/docs/superpowers/plans) | Why the tracks are separate and where the original plans differ from the code |
 
 ## Contributing

@@ -33,6 +33,7 @@ ignore = ["D203", "D213", "E501", "D107", "W191", "E111", "E114", "E117", "D206"
 "membench/build_manifest.py" = ["PLR0913"]
 # The command line prints its results and its errors; that is its interface.
 "membench/cli.py" = ["T201"]
+"membench/print_run_summary.py" = ["T201"]
 # Reports a teardown error that would otherwise hide behind the first one.
 "membench/adapter_lifecycle.py" = ["T201"]
 "**/tests/**" = ["D", "S101", "S105", "S106", "S108", "ARG", "PLR"]

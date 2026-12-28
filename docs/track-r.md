@@ -28,11 +28,11 @@ Use UTF-8 JSONL, one object per line. The loaders skip blank lines. Put the conv
 | `--out` | Required. Directory for the workspace and both result files. |
 | `--k` | Maximum number of ranked source slots. Defaults to 10. Values below 1 fail before the program writes output. |
 | `--adapter-options` | Path to a JSON object of constructor arguments. The baseline accepts no extra arguments. |
-| `--force` | Allow replacement of the run and delete its workspace, including all files inside it. |
+| `--force` | Allow replacement of the run. Deletes the old reports and the workspace, including all files inside it. |
 
-Without `--force`, the command refuses a directory that contains `manifest.json` or a nonempty `workspace/`. An interrupted run can leave a workspace without a manifest. A lone `raw.jsonl` has no such protection. Use a new directory for each run.
+Without `--force`, the command refuses a directory that contains `manifest.json`, `raw.jsonl` or a nonempty `workspace/`. An interrupted run can leave a workspace without a manifest. Use a new directory for each run.
 
-The program checks paths, depth, adapter name and option binding first. A forced run then removes `workspace/` and creates an empty one before constructing the adapter. If the workspace itself is a symbolic link, the program removes the link. It parses the corpus and questions later. A parsing failure can leave old reports beside a new workspace.
+The program checks paths, depth, adapter name and option binding first, then parses the corpus and questions. It refuses a label that names a conversation the corpus does not hold. A forced run then removes `manifest.json`, `raw.jsonl` and `workspace/`, and creates an empty workspace before constructing the adapter. If the workspace itself is a symbolic link, the program removes the link.
 
 ## Read the results
 
@@ -101,7 +101,7 @@ Never combine the populations. Counting silence on an unanswerable question as a
 
 ## Check the manifest
 
-`manifest.json` records the [specification revision](spec/revision-1.md), adapter name and options, input paths and hashes, Git metadata when available, environment, start time, depth and ingestion cost. The version fields distinguish the manifest, raw rows and adapter contract. You can recalculate the summary from the raw rows even if you cannot reproduce the original environment.
+`manifest.json` records the [specification revision](spec/revision-2.md), adapter name and options, input paths and hashes, Git metadata when available, environment, start time, depth and ingestion cost. The version fields distinguish the manifest, raw rows and adapter contract. You can recalculate the summary from the raw rows even if you cannot reproduce the original environment.
 
 The baseline's `ingest.persisted_bytes` covers the whole SQLite file, including its copy of the message text. Ingestion uses zero model tokens. The lock hash describes the file on disk at run time. It cannot prove which packages an environment used. Without Git history, the harness commit can be `unknown` and input commits can be `null`.
 

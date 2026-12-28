@@ -1,6 +1,6 @@
 """The revision of the normative specification this harness implements."""
 
-SPEC_REVISION = 1
+SPEC_REVISION = 2
 """Which revision of `docs/spec/revision-1.md` and its successors governs a run.
 
 A result cites the specification by this number, so it is written into every
