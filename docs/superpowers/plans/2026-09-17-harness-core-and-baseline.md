@@ -9,6 +9,11 @@
 >   derived index, in ten places. The shipped field is `persisted_bytes`, and it
 >   measures the whole database including FTS5's verbatim copy of the corpus.
 >   The rename was the correction; the plan preserves the wrong claim.
+> - `recall_at_k` and the `recall_at_1`, `recall_at_5` and `recall_at_10`
+>   fields are now `recall_any_at_k` and `recall_any_at_*`, with
+>   `recall_all_at_*` beside them.
+> - Its `_ADAPTERS` table in the CLI is now `ADAPTERS` in
+>   `membench/build_adapter.py`.
 > - It predates the depth-aware scoring, the `applicability` states and the
 >   schema versions that the final review required before release.
 >

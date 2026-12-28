@@ -1,5 +1,12 @@
 # Adapters and the First Comparison — Implementation Plan
 
+> **Historical plan, dated 2026-09-18.** It was not revised after it was
+> written, and the adapters, gateway and ingest tool it describes are not in the
+> repository. Names that changed since: `membench/recall_at_k.py` is now
+> `recall_any_at_k.py` and `recall_all_at_k.py`, and the `recall_at_1`,
+> `recall_at_5` and `recall_at_10` fields are now `recall_any_at_*`, with
+> `recall_all_at_*` beside them.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Measure a real memory system. Produce the first Track R comparison —
